@@ -1,0 +1,14 @@
+# Lean 4 build cache
+lean/.lake/
+
+# Python caches
+**/__pycache__/
+*.pyc
+
+# Visual-audit PNG renders & temporary manifests
+paper/pages_png/
+paper/build_manifest.json
+
+# Compiled C binaries
+*.out
+verify_c70a_c99

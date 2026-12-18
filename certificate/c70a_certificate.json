@@ -1,0 +1,17 @@
+{
+  "problem": "C_70a (Milman Reverse Brunn-Minkowski Constant)",
+  "method": "Cube + Cross-Polytope with Quantitative Matrix-Jensen Reverse Brascamp-Lieb and 3-Jaw SL(n) Vise",
+  "n": 1000000000,
+  "j": 367879441,
+  "r_low": "9/20",
+  "c0": "4111/1000",
+  "s_slope": "40",
+  "delta": "11/20",
+  "c_star_lb": "1116/100000",
+  "off_ub": "1470/100000",
+  "K_th_lb": "92067/100000",
+  "K_delta_ub": "925/100",
+  "K_pert_ub": "872/100",
+  "G_target": "713/1000000",
+  "C70_target": "12028/10000"
+}

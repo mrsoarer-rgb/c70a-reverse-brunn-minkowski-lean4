@@ -1,0 +1,10 @@
+name = "c70a_reverse_brunn_minkowski_lean4"
+version = "1.0.0"
+defaultTargets = ["C70aReverseBrunnMinkowski"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "C70aReverseBrunnMinkowski"

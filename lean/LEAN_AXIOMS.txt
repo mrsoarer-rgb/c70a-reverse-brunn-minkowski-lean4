@@ -1,0 +1,17 @@
+'C70aReverseBrunnMinkowski.psi_second_deriv_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C70aReverseBrunnMinkowski.psi_second_deriv_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C70aReverseBrunnMinkowski.mehler_higher_term_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C70aReverseBrunnMinkowski.mehler_leading_term_lb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C70aReverseBrunnMinkowski.one_minus_prod_le_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C70aReverseBrunnMinkowski.smooth_denom_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C70aReverseBrunnMinkowski.poly_K_delta_sos_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C70aReverseBrunnMinkowski.scale_free_perturbation_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C70aReverseBrunnMinkowski.completed_square_master_vise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C70aReverseBrunnMinkowski.three_jaw_direct_master' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C70aReverseBrunnMinkowski.cert_hypergeom_Anj_neg' does not depend on any axioms
+'C70aReverseBrunnMinkowski.cert_cstar_times_s_lt_one' does not depend on any axioms
+'C70aReverseBrunnMinkowski.cert_s_times_Kth_ge_two' does not depend on any axioms
+'C70aReverseBrunnMinkowski.cert_beats_pin2026_and_exp_1_over_2e' does not depend on any axioms
+'C70aReverseBrunnMinkowski.cert_Cxx_pos' depends on axioms: [propext]
+'C70aReverseBrunnMinkowski.cert_eff_t2_neg' depends on axioms: [propext]
+'C70aReverseBrunnMinkowski.cert_min_Q_ge_G_target' depends on axioms: [propext]
