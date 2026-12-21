@@ -7,6 +7,7 @@ $$C_{70a} \;>\; \frac{12028}{10000} \;=\; 1.2028,$$
 strictly exceeding both the prior finite certificate (`1.20194336`, `[Pin2026]`) and the entire cube–ball asymptotic ceiling $\exp(1/(2e)) \approx 1.20194336847\ldots$ (`+0.0008566` above the cube–ball limit) at explicit finite dimension $n = 10^9$ ($j = 367{,}879{,}441$).
 
 - **Author:** Reid Ryo Kawane (ORCID: [0009-0001-5616-7112](https://orcid.org/0009-0001-5616-7112))
+- **Companion Zenodo Preprint & Exact Verification Archive:** [doi:10.5281/zenodo.25373392](https://doi.org/10.5281/zenodo.25373392)
 - **Target Track:** `C_70a` ([teorth/optimizationproblems](https://github.com/teorth/optimizationproblems/blob/main/constants/70a.md))
 - **License:** Apache-2.0
 
@@ -26,7 +27,7 @@ strictly exceeding both the prior finite certificate (`1.20194336`, `[Pin2026]`)
 
 | Layer | What Is Checked | Tooling / Dependencies |
 | --- | --- | --- |
-| **Lean 4.35.0** (`lean/C70aReverseBrunnMinkowski.lean`) | All 17 core ordered-field, concavity (`psi'' <= 0`), Mehler Hermite-drop, denominator-split, 2-square SOS scale-free bound, completed-square 3-Jaw direct master theorem, and exact rational certificate inequalities (`A_{n,j} < 0`, `C_xx > 0`, `min_Q >= G_target`, `12028/10000 > exp(1/(2e))`). **0 Mathlib, 0 `sorry`, 0 `native_decide`, 0 warnings.** | Standalone Lean `v4.35.0` (`lake build`) |
+| **Lean 4.35.0** (`lean/C70aReverseBrunnMinkowski.lean`, packaged as `lean/PalomarChallenge.lean` + `lean/PalomarSolution.lean`) | 17 standalone zero-Mathlib Lean 4.35.0 target theorems (zero external imports, zero sorry, zero native_decide, zero warnings, standard axioms only) formalizing psi'' concavity, Mehler Hermite-drop bounds, smooth denominator splitting, the 2-square SOS scale-free perturbation bound, completed-square and two-case three-jaw master theorems, and exact integer/rational certificate inequalities supporting C_70a > 12028/10000 = 1.2028. Transcendental continuum enclosures and classical literature results (zonotope expansion, Barthe, Schur-Horn, Szasz, Darroch, Mehler, Robbins) are verified separately in the companion preprint and Layers 1-3 archive at doi:10.5281/zenodo.25373392. | Standalone Lean `v4.35.0` (`lake build`) |
 | **Layer 1** (`certificate/verify_c70a_exact.py`) | Zero-float exact `Fraction`/`isqrt` certification of Robbins `log T_0`, continuum `c_*` (closed-form antiderivative + monotonicity), `K_th`, `K_delta`, `off_ub`, `K_pert`, completed square, and `exp(log_T0 + G_target) > 12028/10000`. | Python 3 stdlib only (verified on `x86_64` Linux & `ARM64` macOS) |
 | **Layer 2** (`certificate/verify_c70a_distinct_mpmath.py`) | 50-digit `mpmath.iv` interval arithmetic + independent Lipschitz+quadrature continuum route for `c_*` + SymPy symbolic verification of 5 core identities. | Python 3 + `mpmath` + `sympy` |
 | **Layer 3** (`certificate/mutate_c70a.py` + `verify_c70a_c99.c`) | 14 targeted hostile mutations (all rejected for exact intended reason) + 1 positive control + clean-room C99 `-O3 -Wall -Wextra -Werror` replay. | Python 3 + C99 (`gcc`/`clang`) |
@@ -45,6 +46,11 @@ python3 certificate/verify_c70a_distinct_mpmath.py
 python3 certificate/mutate_c70a.py
 cc -O3 -Wall -Wextra -Werror certificate/verify_c70a_c99.c -lm -o /tmp/verify_c70a_c99 && /tmp/verify_c70a_c99
 
-# 4. Zero-Mathlib Lean 4.35.0 formalization
-cd lean && lake build C70aReverseBrunnMinkowski
+# 4. Zero-Mathlib Lean 4.35.0 formalization & Palomar v0.4 packaging
+cd lean && lake build C70aReverseBrunnMinkowski PalomarChallenge PalomarSolution
+lake comparator --config=comparator.json --paranoid  # when comparator is installed
 ```
+
+## Palomar v0.4 Packaging
+
+`lean/PalomarChallenge.lean` (211 lines, statement-only with `sorry` strictly on the 17 target theorems and zero `sorry` in definitions) and `lean/PalomarSolution.lean` (621 lines, zero external imports, zero `sorry`, zero `native_decide`, zero warnings) package the exact 17 target theorems from `lean/C70aReverseBrunnMinkowski.lean`, which is preserved unmodified to match the Zenodo SHA-256 manifest ([doi:10.5281/zenodo.25373392](https://doi.org/10.5281/zenodo.25373392)). The only internal adjustment in `r_eff_t2` replaces the theorem reference `cert_Cxx_pos` with `(by decide : 0 < r_Cxx.num)` so that definitions in `PalomarChallenge.lean` have zero transitive dependency on `sorryAx`. Metadata lives in `lean/formalization.yaml` (validated against `v0.4.schema.json`) and `lean/comparator.json`.

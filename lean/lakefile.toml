@@ -1,6 +1,6 @@
 name = "c70a_reverse_brunn_minkowski_lean4"
 version = "1.0.0"
-defaultTargets = ["C70aReverseBrunnMinkowski"]
+defaultTargets = ["C70aReverseBrunnMinkowski", "PalomarSolution"]
 
 [leanOptions]
 autoImplicit = false
@@ -8,3 +8,9 @@ relaxedAutoImplicit = false
 
 [[lean_lib]]
 name = "C70aReverseBrunnMinkowski"
+
+[[lean_lib]]
+name = "PalomarChallenge"
+
+[[lean_lib]]
+name = "PalomarSolution"
