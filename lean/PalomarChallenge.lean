@@ -1,10 +1,12 @@
 /-
   PalomarChallenge.lean
-  Standalone zero-Mathlib Lean 4.35.0 formal challenge specifying the 17 target
-  theorems packaged from `lean/C70aReverseBrunnMinkowski.lean` for the reverse
-  Brunn-Minkowski lower bound (C_70a):
+  Standalone zero-Mathlib Lean 4.35.0 formal challenge specifying 17 target
+  theorems (10 ordered-field theorems and 7 hardcoded integer/rational parameter
+  checks) packaged from `lean/C70aReverseBrunnMinkowski.lean` for the companion
+  Zenodo preprint on the reverse Brunn-Minkowski lower bound (C_70a > 12028/10000).
 
-      C_70a  >  12028 / 10000  =  1.2028.
+  Note on scope: convex bodies, C_70a, exp/log, transcendental continuum enclosures,
+  and cited literature theorems are not formalized in Lean.
 
   Companion Zenodo preprint: https://doi.org/10.5281/zenodo.25373392
 -/
@@ -136,8 +138,8 @@ theorem cert_cstar_times_s_lt_one : (1116 : Int) * 40 < 100000 := by sorry
 /-- Exact check of `s_slope * K_th_lb >= 2` (`40 * (92067/100000) >= 2`). -/
 theorem cert_s_times_Kth_ge_two : (2 : Int) * 100000 ≤ 40 * 92067 := by sorry
 
-/-- Exact dominance of our certified bound `12028/10000 = 1.2028` over `[Pin2026]` finite `1.20194336`
-    AND `[Pin2026]` analytic limit `exp(1/(2e)) < 1.2019433685`. -/
+/-- Hardcoded integer comparison `12019433685 * 10000 < 12028 * 10000000000` corresponding to
+    `1.2019433685 < 1.2028` (`exp(1/(2e)) < 1.2019433685` and `C_70a > 12028/10000` are outside Lean). -/
 theorem cert_beats_pin2026_and_exp_1_over_2e :
     (12019433685 : Int) * 10000 < 12028 * 10000000000 := by
   sorry

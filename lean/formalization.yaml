@@ -12,15 +12,17 @@ project:
     dropping bounds, smooth denominator splitting, the exact 2-square sum-of-squares scale-free
     perturbation inequality, the completed-square and two-case three-jaw master theorems, and exact
     kernel-checked integer/rational certificate inequalities (hypergeometric sign A_{n,j} < 0,
-    completed-square positivity and minimum >= 713/1000000, and strict dominance over exp(1/(2e))).
+    completed-square positivity and minimum >= 713/1000000, and the hardcoded integer comparison
+    12019433685 * 10000 < 12028 * 10000000000 corresponding to 1.2019433685 < 1.2028).
     The Palomar challenge/solution pair (`PalomarChallenge.lean` and `PalomarSolution.lean`) packages
     the exact 17 theorems from `C70aReverseBrunnMinkowski.lean`, which is kept unmodified to preserve
     the archive SHA-256 digests. All 17 compared declarations build with zero external imports, zero
-    sorry, zero native_decide, zero warnings, and standard axioms only (4 use no axioms, 3 use
-    propext, and 10 use [propext, Classical.choice, Quot.sound]). The transcendental continuum
-    enclosures and cited literature results (zonotope expansion, Barthe diffeomorphism, Schur-Horn,
-    Szasz, Darroch, Mehler, and Robbins) are not formalized in Lean and are proved in the companion
-    preprint or verified independently via Layers 1-3 in this repository and the Zenodo archive.
+    sorry in `PalomarSolution.lean`, zero native_decide, zero warnings, and standard axioms only
+    (4 use no axioms, 3 use propext, and 10 use [propext, Classical.choice, Quot.sound]). Convex bodies,
+    C_70a, exp/log (including exp(1/(2e)) < 1.2019433685), the transcendental continuum enclosures, and
+    cited literature results (zonotope expansion, Barthe diffeomorphism, Schur-Horn, Szasz, Darroch,
+    Mehler, and Robbins) are not formalized in Lean and are proved in the companion preprint or
+    verified independently via Layers 1-3 in this repository and the Zenodo archive.
   authors:
   - Reid Ryo Kawane
   responsible_maintainers:
@@ -63,7 +65,7 @@ sources:
   relationship: background
   author_endorsement: not-contacted
 status:
-  scope: 17 standalone zero-Mathlib Lean 4.35.0 target theorems (zero external imports, zero sorry, zero native_decide, zero warnings, standard axioms only) formalizing psi'' concavity, Mehler Hermite-drop bounds, smooth denominator splitting, the 2-square SOS scale-free perturbation bound, completed-square and two-case three-jaw master theorems, and exact integer/rational certificate inequalities supporting C_70a > 12028/10000 = 1.2028. Transcendental continuum enclosures and classical literature results (zonotope expansion, Barthe, Schur-Horn, Szasz, Darroch, Mehler, Robbins) are verified separately in the companion preprint and Layers 1-3 archive at doi:10.5281/zenodo.25373392.
+  scope: '17 standalone zero-Mathlib Lean 4.35.0 target theorems (zero external imports, zero sorry in PalomarSolution.lean, zero native_decide, zero warnings, standard axioms only): 10 ordered-field algebraic/SOS/master theorems plus 7 hardcoded integer/rational parameter checks (including cert_beats_pin2026_and_exp_1_over_2e checking 12019433685 * 10000 < 12028 * 10000000000). Convex bodies, C_70a, exp/log, transcendental continuum enclosures, and classical literature results (zonotope expansion, Barthe, Schur-Horn, Szasz, Darroch, Mehler, Robbins) are outside Lean and verified separately in the companion preprint and Layers 1-3 archive at doi:10.5281/zenodo.25373392.'
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -197,15 +199,13 @@ automation:
     models:
     - Gemini (Antigravity)
     framework: Antigravity
-    tool_setup: Zero-Mathlib Lean 4.35.0, environment-level type and transitive-definition structural equality check between PalomarChallenge and PalomarSolution, and standalone Python/mpmath.iv/C99 verifiers.
-  notes: AI-assisted research and formalization under human direction and audit; all 17 Lean 4.35.0 target theorems use zero external imports, zero sorry, zero native_decide, zero warnings, and standard axioms only.
+    tool_setup: Zero-Mathlib Lean 4.35.0, lake comparator --config=comparator.json --paranoid (Lean paranoid, lean4lean, nanoda, con-leche, con-ron, Lean default), and standalone Python/mpmath.iv/C99 verifiers.
+  notes: AI-assisted research and formalization under human direction and audit; all 17 Lean 4.35.0 target theorems use zero external imports, zero sorry in PalomarSolution.lean, zero native_decide, zero warnings, and standard axioms only.
 review:
   status: self-assessed
   notes: >-
-    Not externally peer reviewed. Mechanically verified locally via Lean 4.35.0 (`lake build
-    PalomarChallenge PalomarSolution`, exact `#print axioms` audit, and environment-level structural
-    equality verification across all 17 target theorems and 53 transitively referenced local
-    definitions with zero `sorryAx` in challenge definitions and zero forbidden axioms in the
-    solution). The external `comparator` binary was not installed in this environment, so
-    `lake comparator --config=comparator.json --paranoid` was not run locally. Paired with
-    Layers 1-3 exact/distinct/mutation/C99 verification archived at doi:10.5281/zenodo.25373392.
+    Not externally peer reviewed. Mechanically verified locally via Lean 4.35.0 and
+    `lake comparator --config=comparator.json --paranoid` across all 6 kernels (Lean paranoid,
+    lean4lean, nanoda, con-leche, con-ron, and Lean default: "Your solution is okay!"), alongside
+    exact `#print axioms` audit (4/17 zero-axiom, 3/17 propext, 10/17 standard trio) and Layers 1-3
+    exact/distinct/mutation/C99 verification archived at doi:10.5281/zenodo.25373392.
